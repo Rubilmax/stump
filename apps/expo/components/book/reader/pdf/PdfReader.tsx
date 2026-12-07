@@ -49,6 +49,10 @@ type Props = {
 	 */
 	timer: Timer
 	resetTimer: () => void
+	/**
+	 * Whether progress callbacks should be suppressed
+	 */
+	incognito?: boolean
 } & OfflineCompatibleReader
 
 // TODO(expo-pdf): Long term, consider just using a library like https://github.com/wonday/react-native-pdf
@@ -59,13 +63,17 @@ type Props = {
 // TODO(expo-pdf): In the meantime re: ^, I should at least add:
 // - settings sheet, a chunk of existing settings do not apply to PDF
 
-export default function PdfReader({ book, initialPage, onPageChanged, ...ctx }: Props) {
+export default function PdfReader({
+	book,
+	initialPage,
+	onPageChanged,
+	incognito = false,
+	...ctx
+}: Props) {
 	const { downloadImmediate } = useDownload({ serverId: ctx.serverId })
 
 	const [localUri, setLocalUri] = useState<string | null>(() => ctx.offlineUri || null)
 	const [isDownloading, setIsDownloading] = useState(false)
-
-	const incognito = useReaderStore((state) => state.globalSettings.incognito)
 
 	// TODO(readium): I think I'll need to do the same thing for the ebook reader once I enable scrolling
 	// Note: We don't track the locator throughout reading here because when `scroll` is enabled the change
@@ -189,7 +197,7 @@ export default function PdfReader({ book, initialPage, onPageChanged, ...ctx }: 
 				setLocalUri(null)
 			}
 		},
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// oxlint-disable-next-line react/exhaustive-deps
 		[],
 	)
 
@@ -197,7 +205,7 @@ export default function PdfReader({ book, initialPage, onPageChanged, ...ctx }: 
 		() => {
 			store.storeBook(book)
 		},
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// oxlint-disable-next-line react/exhaustive-deps
 		[book.id],
 	)
 

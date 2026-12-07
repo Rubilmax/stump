@@ -32,10 +32,11 @@ jobs:
             crates: ./crates/**
             docker: ./docker/**
             packages: ./packages/**
-            root:
+            build-inputs:
               - './.cargo/**'
               - './.dockerignore'
-              - './.npmrc'
+              - './.yarn/**'
+              - './.yarnrc.yml'
               - './Cargo.lock'
               - './Cargo.toml'
               - './lerna.json'
@@ -45,7 +46,7 @@ jobs:
               - './yarn.lock'
             workflow:
               - './.github/workflows/nightly.yml'
-              - './.github/actions/build-docker/action.yml'
+              - './.github/actions/**'
 
   nightly-docker-build:
     needs: code-changes-check
