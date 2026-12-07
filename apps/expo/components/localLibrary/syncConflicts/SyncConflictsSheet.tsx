@@ -118,7 +118,7 @@ export function SyncConflictsSheet({ onDismiss }: Props) {
 				executeCloseSync()
 			}
 		},
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// oxlint-disable-next-line react/exhaustive-deps
 		[isOpen, oldestModifiedAt],
 	)
 

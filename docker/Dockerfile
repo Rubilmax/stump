@@ -46,28 +46,22 @@ COPY docker/licenses/kepubify.txt /licenses/kepubify/LICENSE
 # ------------------------------------------------------------------------------
 
 FROM --platform=$BUILDPLATFORM node:24.20-alpine3.23 AS frontend
-
+ARG BUILDARCH
 WORKDIR /app
 
-COPY package.json yarn.lock lerna.json .npmrc ./
-COPY apps/web/package.json apps/web/
-COPY packages/browser/package.json packages/browser/
-COPY packages/client/package.json packages/client/
-COPY packages/components/package.json packages/components/
-COPY packages/graphql/package.json packages/graphql/
-COPY packages/i18n/package.json packages/i18n/
-COPY packages/sdk/package.json packages/sdk/
+COPY . .
+RUN apk add --no-cache git
+RUN corepack enable
 
-RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,id=stump-yarn \
-    HUSKY=0 yarn install --frozen-lockfile --network-timeout 300000
+ENV YARN_ENABLE_GLOBAL_CACHE=false \
+    YARN_CACHE_FOLDER=/usr/local/yarn/.cache \
+    YARN_HTTP_TIMEOUT=5m \
+    HUSKY=0
 
-COPY tsconfig.base.json ./
-COPY apps/web apps/web
-COPY apps/desktop/src apps/desktop/src
-COPY packages packages
-COPY crates/graphql/schema.graphql crates/graphql/
-
-RUN yarn web build && \
+RUN --mount=type=cache,target=/usr/local/yarn/.cache,id=stump-yarn-${BUILDARCH} \
+    yarn install --immutable --mode=skip-build && \
+    yarn workspaces focus @stump/web && \
+    yarn workspace @stump/web build && \
     mv ./apps/web/dist/ ./build && \
     test -n "$(ls -A ./build)"
 

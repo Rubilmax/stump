@@ -42,7 +42,8 @@ jobs:
             root:
               - './.cargo/**'
               - './.dockerignore'
-              - './.npmrc'
+              - './.yarn/**'
+              - './.yarnrc.yml'
               - './Cargo.lock'
               - './Cargo.toml'
               - './lerna.json'

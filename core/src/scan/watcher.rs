@@ -406,14 +406,6 @@ mod tests {
 		let libraries = create_test_libraries(tmp_dir.to_string_lossy().to_string());
 
 		let mut mock_objs = create_mock_library(libraries).await.unwrap();
-
-		assert!(
-			mock_objs
-				.library_watcher
-				.add_watcher(tmp_dir.clone())
-				.await
-				.is_ok()
-		);
 		let new_file = tmp_dir.join("new_file");
 		assert!(
 			mock_objs

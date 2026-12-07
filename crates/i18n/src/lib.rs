@@ -17,9 +17,9 @@ pub use rust_i18n::t;
 /// use i18n::translate;
 /// # struct Preferences { locale: String }
 /// # struct User { preferences: Option<Preferences> }
-/// # struct Request { user: User }
-/// # let req = Request { user: User { preferences: None } };
-/// # let var = String::from("example");
+/// # struct Auth { user: User }
+/// # let req = Auth { user: User { preferences: None } };
+/// # let var = String::from("value");
 ///
 /// // basic example no templating
 /// let my_string = translate!(&req, "a-key").to_string();
