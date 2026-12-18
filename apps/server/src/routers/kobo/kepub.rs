@@ -616,6 +616,7 @@ mod tests {
 			thumbnail_meta: None,
 			thumbnail_path: None,
 			series_id: None,
+			library_id: "test-library".to_string(),
 			deleted_at: None,
 			is_oneshot: false,
 		}
