@@ -53,7 +53,8 @@
 		"typescript": "^6.0.3"
 	},
 	"resolutions": {
-		"vite": "^8.3.5",
+		"vite": "8.3.7",
+		"axios": "1.22.0",
 		"vitest": "^5.1.2",
 		"postcss": "^8.5.10",
 		"css-select": "^7.0.0",
