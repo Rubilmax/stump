@@ -218,9 +218,8 @@ const handleJobOutput = async (
 					sdk.cacheKeys.bookReader,
 					sdk.cacheKeys.recentlyAddedSeries,
 					sdk.cacheKeys.series,
-					sdk.cacheKeys.seriesById,
+					sdk.cacheKeys.seriesById, // Includes the info sheet's metadata links.
 					sdk.cacheKeys.seriesBooks,
-					sdk.cacheKeys.seriesLinks,
 					sdk.cacheKeys.librarySeries,
 					sdk.cacheKeys.smartListItems,
 					sdk.cacheKeys.smartListMeta,
