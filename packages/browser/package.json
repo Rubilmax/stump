@@ -108,7 +108,7 @@
 		"@vitejs/plugin-react": "^6.1.0",
 		"@vitest/spy": "^4.1.11",
 		"cross-fetch": "^4.0.0",
-		"jsdom": "^26.0.0",
+		"jsdom": "27.2.0",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.5",
 		"vitest": "^5.1.2"
